@@ -5908,7 +5908,14 @@
             <div id="manager-login-block" class="hidden">
               <div class="authv2-field-group">
                 <label class="field-label">College</label>
-                <select id="manager-college-select"></select>
+                <select id="manager-college-select" onchange="toggleSdnbCmSelect()"></select>
+              </div>
+              <div id="manager-cm-select-wrap" class="authv2-field-group hidden">
+                <label class="field-label">Campus Manager</label>
+                <select id="manager-cm-select">
+                  <option value="Greeta">Greeta</option>
+                  <option value="Geetha">Geetha</option>
+                </select>
               </div>
               <div class="authv2-field-group">
                 <label class="field-label">Manager PIN</label>
@@ -8249,6 +8256,12 @@
         hide('auth-screen');
         showPlatformSelect();
       }
+      let sessionManagerName = null;
+      function toggleSdnbCmSelect() {
+        const col = ($('manager-college-select')?.value || '');
+        const wrap = $('manager-cm-select-wrap');
+        if (wrap) wrap.classList.toggle('hidden', col !== 'SDNB Vaishnav College for Women');
+      }
       function submitManagerLogin() {
         const err = $('pin-error');
         const college = $('manager-college-select').value;
@@ -8268,6 +8281,9 @@
         hide('pin-error');
         sessionRole = 'manager';
         sessionCollege = college;
+        sessionManagerName = (college === 'SDNB Vaishnav College for Women' && $('manager-cm-select'))
+          ? $('manager-cm-select').value
+          : null;
         sessionAllowedColleges = null;
         sessionKamName = null;
         /* Campus / Senior managers land on the platform-select screen (Ticketing or Daily Log). */
@@ -8312,6 +8328,7 @@
       /* ── Greeting + live badges + streak on the platform-select screen (added) ── */
       function getGreetingName() {
         if (sessionRole === 'manager' && sessionCollege) {
+          if (sessionManagerName) return sessionManagerName;
           const rec = collegeContacts.find(c => c.college === sessionCollege);
           if (rec && rec.campus_manager_name) return rec.campus_manager_name;
           return sessionCollege; // fallback if no campus manager name is on record
