@@ -7560,13 +7560,25 @@
             return { data: resData, error: null };
           }
 
+          function getSubjectSmeEmail(department, courseName) {
+            const text = `${department || ''} ${courseName || ''}`.toLowerCase();
+            if (/\b(commerce|accounting|finance|banking|tally|sebi)\b/.test(text)) return 'sme.commerce@faceprep.in';
+            if (/\b(management|bba|marketing|hr|business)\b/.test(text)) return 'sme.management@faceprep.in';
+            if (/\b(computer\s*science|bca|it|ai|ds|python|java|sql|web)\b/.test(text)) return 'sme.computerscience@faceprep.in';
+            if (/\b(english|communication|verbal|soft\s*skills)\b/.test(text)) return 'sme.english@faceprep.in';
+            if (/\b(tamil)\b/.test(text)) return 'sme.tamil@faceprep.in';
+            return null;
+          }
+
           if (functionName === 'notify-not-satisfied') {
             const { college, teacher, department, courseName, overallRating, manager, remarks, observationDate, recipientEmail } = data;
             const toEmails = splitEmails(recipientEmail).length ? splitEmails(recipientEmail) : [BREVO_CONFIG.escalationEmail || 'thanush@faceprep.in'];
             const fullCc = buildFullCc();
             fullCc.push('thanush@faceprep.in');
+            const smeEmail = getSubjectSmeEmail(department, courseName);
+            if (smeEmail) fullCc.push(smeEmail);
             const ccEmails = [...new Set(fullCc)].filter(e => !toEmails.map(t => t.toLowerCase()).includes(e.toLowerCase()));
-            if (!applyRecipientRules(toEmails, ccEmails, college)) {
+            if (!applyRecipientRules(toEmails, ccEmails, college, smeEmail ? [smeEmail] : [])) {
               return { data: null, error: new Error('Email blocked: recipient check failed for ' + college) };
             }
 
