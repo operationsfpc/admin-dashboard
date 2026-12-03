@@ -9660,9 +9660,11 @@
         const listEl = $('dlog-entries');
         listEl.innerHTML = '<div style="font-size:12.5px;color:var(--text-faint);padding:10px 0;">Loading…</div>';
         try {
-          const { data, error } = await sb.from('daily_logs')
+          let q = sb.from('daily_logs')
             .select('*')
-            .eq('college', sessionCollege)
+            .eq('college', sessionCollege);
+          if (sessionManagerName) q = q.eq('manager_name', sessionManagerName);
+          const { data, error } = await q
             .order('log_date', { ascending: false })
             .order('created_at', { ascending: false });
           if (error) throw error;
@@ -9982,7 +9984,10 @@
       async function loadClassroomSnaps() {
         try {
           let query = sb.from('classroom_snaps').select('*').order('created_at', { ascending: false });
-          if (sessionRole === 'manager') query = query.eq('college', sessionCollege);
+          if (sessionRole === 'manager') {
+            query = query.eq('college', sessionCollege);
+            if (sessionManagerName) query = query.eq('manager_name', sessionManagerName);
+          }
           else if (snapReviewCollege) query = query.eq('college', snapReviewCollege);
           const { data, error } = await query;
           if (error) throw error;
