@@ -10522,7 +10522,7 @@
           const { data: pub } = sb.storage.from('classroom-snaps').getPublicUrl(path);
           const rec = collegeContacts.find(c => c.college === sessionCollege);
           const seniorManagerEmail = rec ? rec.senior_manager_email : null;
-          const name = (rec && (rec.campus_manager_name || rec.senior_manager_name)) || '';
+          const name = sessionManagerName || (rec && (rec.campus_manager_name || rec.senior_manager_name)) || '';
           const payload = {
             id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)),
             college: sessionCollege,
