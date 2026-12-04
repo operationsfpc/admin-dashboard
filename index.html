@@ -7581,11 +7581,12 @@
             const { college, teacher, department, courseName, overallRating, manager, remarks, observationDate, recipientEmail } = data;
             const toEmails = splitEmails(recipientEmail).length ? splitEmails(recipientEmail) : [BREVO_CONFIG.escalationEmail || 'thanush@faceprep.in'];
             const fullCc = buildFullCc();
-            fullCc.push('thanush@faceprep.in');
+            fullCc.push('thanush@faceprep.in', 'geetha.mathialagan@faceprep.in');
             const smeEmail = getSubjectSmeEmail(department, courseName);
             if (smeEmail) fullCc.push(smeEmail);
             const ccEmails = [...new Set(fullCc)].filter(e => !toEmails.map(t => t.toLowerCase()).includes(e.toLowerCase()));
-            if (!applyRecipientRules(toEmails, ccEmails, college, smeEmail ? [smeEmail] : [])) {
+            const extraAllowed = ['geetha.mathialagan@faceprep.in', ...(smeEmail ? [smeEmail] : [])];
+            if (!applyRecipientRules(toEmails, ccEmails, college, extraAllowed)) {
               return { data: null, error: new Error('Email blocked: recipient check failed for ' + college) };
             }
 
