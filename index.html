@@ -9650,7 +9650,7 @@
         const today = new Date().toISOString().slice(0, 10);
         $('dlog-date').value = today;
         const rec = collegeContacts.find(c => c.college === sessionCollege);
-        $('dlog-name').value = (rec && (rec.campus_manager_name || rec.senior_manager_name)) || '';
+        $('dlog-name').value = sessionManagerName || (rec && (rec.campus_manager_name || rec.senior_manager_name)) || '';
         populateDlogCategorySelect();
         $('dlog-category').value = '';
         onDlogCategoryChange('');
@@ -9840,7 +9840,7 @@
         // even though they're displayed as readonly.
         const date = new Date().toISOString().slice(0, 10);
         const rec = collegeContacts.find(c => c.college === sessionCollege);
-        const name = (rec && (rec.campus_manager_name || rec.senior_manager_name)) || '';
+        const name = sessionManagerName || (rec && (rec.campus_manager_name || rec.senior_manager_name)) || '';
         const categoryKey = $('dlog-category').value;
         const activity = $('dlog-activity').value.trim();
         const progress = $('dlog-progress').value.trim();
@@ -11699,7 +11699,7 @@ ${stage > 1 && rec && rec.kam_sheet_link ? submissionLinkHtml(rec.kam_sheet_link
           return;
         }
         const rec = collegeContacts.find(c => c.college === reportMonitorCollege);
-        const name = (rec && (rec.campus_manager_name || rec.senior_manager_name)) || '';
+        const name = sessionManagerName || (rec && (rec.campus_manager_name || rec.senior_manager_name)) || '';
         const revision = reportRecord ? (reportRecord.revision || 1) : 1;
 
         isReportActionBusy = true;
@@ -11930,7 +11930,7 @@ ${stage > 1 && rec && rec.kam_sheet_link ? submissionLinkHtml(rec.kam_sheet_link
         if (sessionRole !== 'manager' || !reportRecord) return;
         if (!rmProofFile) { showToast('Please attach a proof image before confirming'); return; }
         const rec = collegeContacts.find(c => c.college === reportMonitorCollege);
-        const name = (rec && (rec.campus_manager_name || rec.senior_manager_name)) || '';
+        const name = sessionManagerName || (rec && (rec.campus_manager_name || rec.senior_manager_name)) || '';
 
         isReportActionBusy = true;
         const btn = document.querySelector('#rm-step6-btn') || document.querySelector('.rm-step:last-child .btn-primary');
