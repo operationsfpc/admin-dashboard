@@ -7658,8 +7658,10 @@
             const fullCc = buildFullCc();
             fullCc.push('thanush@faceprep.in');
             splitEmails(rec?.campus_manager_email).forEach(e => fullCc.push(e.toLowerCase()));
+            const smeEmail = getSubjectSmeEmail(category_label, `${activity || ''} ${progress_notes || ''}`);
+            if (smeEmail) fullCc.push(smeEmail);
             const ccEmails = [...new Set(fullCc)].filter(e => !toEmails.map(t => t.toLowerCase()).includes(e));
-            if (!applyRecipientRules(toEmails, ccEmails, college)) {
+            if (!applyRecipientRules(toEmails, ccEmails, college, smeEmail ? [smeEmail] : [])) {
               return { data: null, error: new Error('Email blocked: recipient check failed for ' + college) };
             }
 
@@ -7730,8 +7732,10 @@
 
             const fullCc = buildFullCc();
             fullCc.push('thanush@faceprep.in');
+            const smeEmail = getSubjectSmeEmail(category, subject);
+            if (smeEmail) fullCc.push(smeEmail);
             const ccEmails = [...new Set(fullCc)].filter(e => !toEmails.map(t => t.toLowerCase()).includes(e));
-            if (!applyRecipientRules(toEmails, ccEmails, college)) {
+            if (!applyRecipientRules(toEmails, ccEmails, college, smeEmail ? [smeEmail] : [])) {
               return { data: null, error: new Error('Email blocked: recipient check failed for ' + college) };
             }
 
