@@ -7568,12 +7568,14 @@
           }
 
           function getSubjectSmeEmail(department, courseName) {
+            const course = (courseName || '').toLowerCase();
             const text = `${department || ''} ${courseName || ''}`.toLowerCase();
+            const englishRe = /\b(english|communication|verbal|soft\s*skills|lsrw|listening|speaking|reading|writing|discussion|group\s*discussion|gd)\b/;
+            if (englishRe.test(course) || englishRe.test(text)) return 'sme.english@faceprep.in';
+            if (/\b(tamil)\b/.test(text)) return 'sme.tamil@faceprep.in';
             if (/\b(commerce|accounting|finance|banking|tally|sebi)\b/.test(text)) return 'sme.commerce@faceprep.in';
             if (/\b(management|bba|marketing|hr|business)\b/.test(text)) return 'sme.management@faceprep.in';
             if (/\b(computer\s*science|bca|it|ai|ds|python|java|sql|web)\b/.test(text)) return 'sme.computerscience@faceprep.in';
-            if (/\b(english|communication|verbal|soft\s*skills)\b/.test(text)) return 'sme.english@faceprep.in';
-            if (/\b(tamil)\b/.test(text)) return 'sme.tamil@faceprep.in';
             return null;
           }
 
